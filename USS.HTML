@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>US: from Rashi to Samudra</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Lora:wght@400;500&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+.modal {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background-color: rgba(0,0,0,0.6);
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background: #fff7f8;
+  padding: 30px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 0 20px rgba(255, 182, 193, 0.6);
+}
+
+        :root {
+            --blush: #f9e5e0;
+            --cream: #fef5f1;
+            --warm-beige: #e8d5c4;
+            --light-brown: #c9b8a8;
+            --gold: #d4af76;
+            --text-dark: #5a4a42;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--cream) 0%, var(--blush) 100%);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        /* Animated Background Bokeh */
+        .bokeh-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .bokeh {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(212, 175, 118, 0.3) 0%, rgba(212, 175, 118, 0) 70%);
+            animation: float 20s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.3; }
+            25% { transform: translate(100px, -100px) scale(1.2); opacity: 0.5; }
+            50% { transform: translate(-100px, 100px) scale(0.8); opacity: 0.3; }
+            75% { transform: translate(150px, 50px) scale(1.1); opacity: 0.4; }
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(254, 245, 241, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            z-index: 100;
+            box-shadow: 0 2px 20px rgba(90, 74, 66, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 300;
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            position: relative;
+            cursor: pointer;
+        }
+
+        nav a:hover {
+            color: var(--gold);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        nav a.active {
+            color: var(--gold);
+        }
+
+        /* Pages */
+        .page {
+            display: none;
+            min-height: 100vh;
+            padding: 6rem 2rem 4rem;
+            position: relative;
+            z-index: 1;
+            animation: fadeIn 0.8s ease;
+        }
+
+        .page.active {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            color: var(--gold);
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .hero h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(3rem, 8vw, 6rem);
+            color: var(--gold);
+            text-shadow: 0 0 30px rgba(212, 175, 118, 0.5);
+            margin-bottom: 1rem;
+            animation: fadeInDown 1.5s ease;
+        }
+
+        .hero p {
+            font-family: 'Lora', serif;
+            font-size: clamp(1rem, 2vw, 1.3rem);
+            color: var(--text-dark);
+            font-style: italic;
+            animation: fadeInUp 1.5s ease 0.5s both;
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Timeline */
+        .timeline {
+            max-width: 800px;
+            width: 100%;
+        }
+
+        .timeline-item {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(90, 74, 66, 0.1);
+            opacity: 0;
+            transform: translateY(50px);
+            animation: slideIn 0.6s ease forwards;
+        }
+
+        .timeline-item:nth-child(1) { animation-delay: 0.2s; }
+        .timeline-item:nth-child(2) { animation-delay: 0.4s; }
+        .timeline-item:nth-child(3) { animation-delay: 0.6s; }
+
+        @keyframes slideIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .timeline-item h3 {
+            font-family: 'Lora', serif;
+            font-size: 1.8rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        .timeline-item p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text-dark);
+        }
+
+        /* Spotify Player */
+        .spotify-container {
+            max-width: 600px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(90, 74, 66, 0.15);
+        }
+
+        .spotify-player {
+  box-shadow: 0 0 20px rgba(255, 182, 193, 0.3);
+  border-radius: 20px;
+  overflow: hidden;
+  margin-top: 20px;
+}
+
+        .spotify-placeholder {
+            width: 100%;
+            height: 380px;
+            background: linear-gradient(135deg, var(--warm-beige), var(--light-brown));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-dark);
+            font-size: 1.1rem;
+            text-align: center;
+            padding: 2rem;
+            font-family: 'Lora', serif;
+        }
+
+        /* Love Notes */
+        .love-notes-container {
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .love-button {
+            background: linear-gradient(135deg, var(--gold), var(--light-brown));
+            color: white;
+            border: none;
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            font-family: 'Poppins', sans-serif;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 24px rgba(212, 175, 118, 0.4);
+            transition: all 0.3s ease;
+            margin-bottom: 2rem;
+        }
+
+        .love-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 32px rgba(212, 175, 118, 0.6);
+        }
+
+        .love-message {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 20px;
+            font-family: 'Lora', serif;
+            font-size: 1.2rem;
+            font-style: italic;
+            line-height: 1.8;
+            min-height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 32px rgba(90, 74, 66, 0.1);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .love-message.show {
+            opacity: 1;
+        }
+
+        /* Dreams Checklist */
+        .dreams-container {
+            max-width: 600px;
+            width: 100%;
+        }
+
+        .add-dream-section {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 16px rgba(90, 74, 66, 0.1);
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .add-dream-input {
+            flex: 1;
+            padding: 0.8rem 1.2rem;
+            border: 2px solid var(--warm-beige);
+            border-radius: 25px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            background: rgba(255, 255, 255, 0.9);
+            color: var(--text-dark);
+            transition: all 0.3s ease;
+        }
+
+        .add-dream-input:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 10px rgba(212, 175, 118, 0.3);
+        }
+
+        .add-dream-btn {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--gold), var(--light-brown));
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(212, 175, 118, 0.4);
+        }
+
+        .add-dream-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 16px rgba(212, 175, 118, 0.6);
+        }
+
+        .dream-item {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            box-shadow: 0 4px 16px rgba(90, 74, 66, 0.1);
+            transition: all 0.3s ease;
+            animation: slideIn 0.5s ease;
+        }
+
+        .dream-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 8px 24px rgba(90, 74, 66, 0.15);
+        }
+
+        .dream-item input[type="checkbox"] {
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+            accent-color: var(--gold);
+        }
+
+        .dream-item label {
+            font-size: 1.1rem;
+            cursor: pointer;
+            flex: 1;
+        }
+
+        .dream-item.checked label {
+            text-decoration: line-through;
+            opacity: 0.6;
+        }
+
+        .delete-dream {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: rgba(255, 100, 100, 0.2);
+            border: none;
+            color: #ff6464;
+            cursor: pointer;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            opacity: 0;
+        }
+
+        .dream-item:hover .delete-dream {
+            opacity: 1;
+        }
+
+        .delete-dream:hover {
+            background: rgba(255, 100, 100, 0.4);
+            transform: scale(1.1);
+        }
+
+        /* Footer & Secret Heart */
+        footer {
+            background: rgba(232, 213, 196, 0.5);
+            padding: 3rem 2rem;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            margin-top: auto;
+        }
+
+        .secret-heart {
+            display: inline-block;
+            font-size: 2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            animation: heartbeat 2s infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            10% { transform: scale(1.1); }
+            20% { transform: scale(1); }
+        }
+
+        .secret-heart:hover {
+            transform: scale(1.3);
+            filter: drop-shadow(0 0 10px rgba(212, 175, 118, 0.8));
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(90, 74, 66, 0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--cream);
+            padding: 3rem;
+            border-radius: 20px;
+            max-width: 600px;
+            text-align: center;
+            position: relative;
+            animation: fadeInUp 0.5s ease;
+        }
+
+        .modal-content h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-content p {
+            font-family: 'Lora', serif;
+            font-size: 1.2rem;
+            line-height: 1.8;
+            font-style: italic;
+            color: var(--text-dark);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            font-size: 2rem;
+            cursor: pointer;
+            color: var(--text-dark);
+            transition: all 0.3s ease;
+        }
+
+        .close-modal:hover {
+            color: var(--gold);
+            transform: rotate(90deg);
+        }
+
+        /* Floating Hearts */
+        .floating-heart {
+            position: fixed;
+            font-size: 1.5rem;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 999;
+            animation: floatHeart 4s ease-in forwards;
+        }
+
+        @keyframes floatHeart {
+            0% { opacity: 1; transform: translateY(0) rotate(0deg); }
+            100% { opacity: 0; transform: translateY(-1000px) rotate(360deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav ul {
+                gap: 1rem;
+            }
+
+            nav a {
+                font-size: 0.85rem;
+            }
+
+            .page {
+                padding: 5rem 1.5rem 3rem;
+            }
+
+            .timeline-item {
+                padding: 1.5rem;
+            }
+
+            .add-dream-section {
+                flex-direction: column;
+            }
+
+            .add-dream-input {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bokeh-container" id="bokehContainer"></div>
+
+    <nav>
+        <ul>
+            <li><a href="#" data-page="home" class="nav-link active">Home</a></li>
+            <li><a href="#" data-page="story" class="nav-link">Our Story</a></li>
+            <li><a href="#" data-page="soundtrack" class="nav-link">Our Soundtrack</a></li>
+            <li><a href="#" data-page="notes" class="nav-link">Love Notes</a></li>
+            <li><a href="#" data-page="dreams" class="nav-link">Our Dreams</a></li>
+        </ul>
+    </nav>
+
+    <!-- HOME -->
+    <div id="home" class="page active">
+        <div class="hero">
+            <h1>US: from Rashi to Samudra</h1>
+            <p>"A story written in little moments and long silences."</p>
+        </div>
+    </div>
+
+    <!-- STORY -->
+    <div id="story" class="page">
+        <h2 class="section-title">Our Story</h2>
+        <div class="timeline">
+            <div class="timeline-item"><h3>How We Met</h3><p>It was our first year, at the drama team audition. You fumbled your lines, and I laughed, a sound I didn’t want to stop. My heart somehow knew I had to ask your name… “Samudra.” Just like that, with a single word, I became yours before you even knew it.
+</p></div>
+            <div class="timeline-item"><h3>US</h3><p>The time I’ve spent with you feels like home, like I finally belong somewhere. You brought light to my smile, strength to my heart, and shaped the girl I am today. Now, there’s no Rashi without her Samudra.</p></div>
+            <div class="timeline-item"><h3>Now & Forever</h3><p>Us, now and forever. Every moment with you feels like it was written for us, like the world itself pauses just to let us exist together. You are my laughter, my light, my home and I love you more than words could ever hold. Always have, always will.</p></div>
+        </div>
+    </div>
+
+    <!-- SOUNDTRACK -->
+    <div id="soundtrack" class="page">
+        <h2 class="section-title">Our Soundtrack</h2>
+        <div class="spotify-player">
+<iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/playlist/1Sh9JfS70C4xOxFK1zoAgx?utm_source=generator" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>        </div>
+        <div class="spotify-container">
+            <div class="spotify-placeholder">
+                <br>MY SAMUDRA, MY LOVE<br>You’re my muse and my music too,
+Every rhythm finds its way to you.
+You’re the lyric I never had to write,
+The harmony breathing through my night.
+
+Your laugh’s the chorus my soul repeats,
+Your voice, the calm my chaos meets.
+I don’t just hear you, I feel you play,
+You’re my song in every day.
+<br><br>
+            </div>
+        </div>
+    </div>
+
+    <!-- LOVE NOTES -->
+    <div id="notes" class="page">
+        <h2 class="section-title">Love Notes</h2>
+        <div class="love-notes-container">
+            <button class="love-button" id="loveButton">Read a Love Note ❤️</button>
+            <div class="love-message" id="loveMessage">Click the button to receive a message from Rashi's heart.</div>
+        </div>
+    </div>
+
+    <!-- DREAMS -->
+    <div id="dreams" class="page">
+        <h2 class="section-title">Our Dreams</h2>
+        <div class="dreams-container">
+            <div class="add-dream-section">
+                <input type="text" class="add-dream-input" id="dreamInput" placeholder="Add a new dream together...">
+                <button class="add-dream-btn" id="addDreamBtn">+</button>
+            </div>
+            <div id="dreamsContainer"></div>
+        </div>
+    </div>
+
+    <footer>
+        <p style="font-family: 'Lora', serif;">Made with love, for us.</p>
+        <div class="secret-heart" id="secretHeart">❤️</div>
+    </footer>
+
+    <!-- MODAL -->
+    <div class="modal" id="secretModal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeModal">&times;</span>
+            <h2>For Samudra</h2>
+            <p>You are my favorite thought in the morning and my sweetest dream at night. Every day with you feels like coming home. Thank you for being my person, my safe place, my forever. I love you more than words could ever say.</p>
+            <p style="margin-top: 2rem;">— Always yours, Rashi ❤️</p>
+        </div>
+    </div>
+
+    <script>
+        // PAGE NAVIGATION FIX
+const pages = document.querySelectorAll('.page');
+const navLinks = document.querySelectorAll('.nav-link');
+
+navLinks.forEach(link => {
+  link.addEventListener('click', function(e) {
+    e.preventDefault();
+    const targetPage = this.getAttribute('data-page');
+
+    pages.forEach(p => p.classList.remove('active'));
+    document.getElementById(targetPage).classList.add('active');
+
+    navLinks.forEach(n => n.classList.remove('active'));
+    this.classList.add('active');
+    
+    window.scrollTo(0, 0); // optional smooth reset
+  });
+});
+
+        const BIN_ID = "68f4fa9a43b1c97be9711f6c";
+        const API_KEY = "$2a$10$N31BGWkCnbnruMhvcskg3OdIQha6oglsSKqbUXZ80/UnLBKrWFKHq";
+        const BASE_URL = `https://api.jsonbin.io/v3/b/${BIN_ID}`;
+
+        async function fetchData() {
+            const res = await fetch(BASE_URL, { headers: { "X-Master-Key": API_KEY } });
+            const data = await res.json();
+            return data.record;
+        }
+
+        async function renderDreams() {
+            const record = await fetchData();
+            const container = document.getElementById('dreamsContainer');
+            container.innerHTML = '';
+            record.dreams.forEach((dream, i) => {
+                const div = document.createElement('div');
+                div.className = 'dream-item';
+                div.innerHTML = `<input type="checkbox" id="dream-${i}"><label for="dream-${i}">${dream}</label><button class="delete-dream" onclick="deleteDream(${i})">✖</button>`;
+                container.appendChild(div);
+            });
+        }
+
+        async function addDream() {
+            const input = document.getElementById('dreamInput');
+            const newDream = input.value.trim();
+            if (!newDream) return;
+            const record = await fetchData();
+            record.dreams.push(newDream);
+            await fetch(BASE_URL, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json', 'X-Master-Key': API_KEY },
+                body: JSON.stringify(record)
+            });
+            input.value = '';
+            renderDreams();
+        }
+
+        async function deleteDream(index) {
+            const record = await fetchData();
+            record.dreams.splice(index, 1);
+            await fetch(BASE_URL, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json', 'X-Master-Key': API_KEY },
+                body: JSON.stringify(record)
+            });
+            renderDreams();
+        }
+
+        document.getElementById('addDreamBtn').addEventListener('click', addDream);
+
+        const loveNotes = [
+            "Every time I see you, my heart skips a beat.",
+            "You make ordinary moments magical.",
+            "You are my peace in chaos.",
+            "I never knew love till I met you.",
+            "Your smile is my favorite view.",
+            "Distance means nothing when you mean everything.",
+            "With you, I found myself.",
+            "Every love song makes sense now.",
+            "You are my forever."
+        ];
+
+        document.getElementById('loveButton').addEventListener('click', function(){
+            const note = loveNotes[Math.floor(Math.random() * loveNotes.length)];
+            const message = document.getElementById('loveMessage');
+            message.classList.remove('show');
+            setTimeout(()=>{ message.textContent = note; message.classList.add('show'); }, 300);
+            createFloatingHeart(this);
+        });
+
+        function createFloatingHeart(element){
+            const heart = document.createElement('div');
+            heart.className = 'floating-heart';
+            heart.textContent = '❤️';
+            const rect = element.getBoundingClientRect();
+            heart.style.left = `${rect.left + rect.width/2}px`;
+            heart.style.top = `${rect.top}px`;
+            document.body.appendChild(heart);
+            setTimeout(()=>heart.remove(), 4000);
+        }
+
+        document.getElementById('secretHeart').addEventListener('click', ()=> {
+            document.getElementById('secretModal').classList.add('active');
+            createFloatingHeart(document.getElementById('secretHeart'));
+        });
+
+        document.getElementById('closeModal').addEventListener('click', ()=> {
+            document.getElementById('secretModal').classList.remove('active');
+        });
+
+        window.addEventListener('click', (e)=> {
+            if(e.target.id === 'secretModal'){
+                document.getElementById('secretModal').classList.remove('active');
+            }
+        });
+
+        function createBokeh(){
+            const container = document.getElementById('bokehContainer');
+            for(let i=0; i<15; i++){
+                const bokeh = document.createElement('div');
+                bokeh.className = 'bokeh';
+                bokeh.style.width = `${Math.random()*200 + 50}px`;
+                bokeh.style.height = bokeh.style.width;
+                bokeh.style.left = `${Math.random()*100}%`;
+                bokeh.style.top = `${Math.random()*100}%`;
+                container.appendChild(bokeh);
+            }
+        }
+
+        window.addEventListener('load', ()=> { createBokeh(); renderDreams(); });
+    </script>
+</body>
+</html>
